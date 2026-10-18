@@ -17,7 +17,7 @@ app.use('/api/animals', animalRoutes);
 
 async function startServer() {
     try {
-        await sequelize.sync();
+        await sequelize.sync({alter: true});
         console.log("adatbazis szinkronizalva")
         app.listen(PORT, () => console.log(`A backend fut a ${PORT}-es porton.`));
     } catch (error) {
