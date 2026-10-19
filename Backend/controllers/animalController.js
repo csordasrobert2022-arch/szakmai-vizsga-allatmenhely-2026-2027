@@ -47,7 +47,7 @@ exports.deleteAnimal = async (req,res) => {
         const animal = await Animal.findByPk(req.params.id);
 
         if (!animal) {
-           return res.status(400).json({error:error.message})
+           return res.status(400).json({error:'Nem található állat ezzel az azonosítóval!'})
         }
 
         await animal.destroy();
