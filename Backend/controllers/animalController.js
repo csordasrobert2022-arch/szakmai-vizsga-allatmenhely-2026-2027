@@ -16,7 +16,7 @@ exports.getAnimals = async (req,res) => {
 
 exports.addAnimal = async (req,res) => {
     try {
-    newAnimal = await Animal.create(req.body);
+    const newAnimal = await Animal.create(req.body);
     res.status(201).json(newAnimal);
 }catch(error){
     res.status(400).json({error: error.message})
@@ -29,11 +29,11 @@ exports.updateAnimal = async (req,res) => {
     try {
         const animal = await Animal.findByPk(req.params.id);
         if (!animal) {
-            return res.status(404).json({error:error.message})
+            return res.status(404).json({error:'Nem található állat ezzel az azonosítóval!'})
         }
 
 
-        await Animal.update(req.body);
+        await animal.update(req.body);
         res.json(animal)
     } catch (error) {
         res.status(400).json({error:error.message})
@@ -47,7 +47,7 @@ exports.deleteAnimal = async (req,res) => {
         const animal = await Animal.findByPk(req.params.id);
 
         if (!animal) {
-            res.status(400).json({error:error.message})
+           return res.status(400).json({error:error.message})
         }
 
         await animal.destroy();
