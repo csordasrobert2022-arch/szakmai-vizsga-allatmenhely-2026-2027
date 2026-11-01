@@ -2,6 +2,7 @@ const express = require('express')
 const cors = require('cors')
 const sequelize = require('./config/database')
 const animalRoutes = require('./routes/animalRoutes')
+const usersRoutes = require('./routes/usersRoutes')
 
 
 
@@ -13,6 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/animals', animalRoutes);
+app.use('/api/users' , usersRoutes)
 
 
 async function startServer() {

@@ -14,4 +14,4 @@ role:{type:DataTypes.ENUM('admin','user'), allowNull:false, defaultValue:'user'}
 
 })
 
-module.exports = Users
+module.exports = User

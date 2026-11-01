@@ -1,0 +1,72 @@
+const Users = require('../models/Users');
+
+
+exports.register = async (req ,res) => {
+    try {
+        const {name , email , password , phone , role} = req.body;
+
+        const existUser = await Users.findOne({ where : {email}});
+
+        if (existUser) {
+            return res.status(400).json({error: 'Ez az email cím már regisztrálva van!'})
+        }
+
+
+        const newUser = await Users.create({
+            name,email,password,phone,role: role || 'user'
+        })
+
+
+       res.status(201).json({message: 'Sikeres regisztracio' , 
+
+            user:{
+                id:newUser.id,
+                name:newUser.name,
+                email:newUser.email,
+                role:newUser.role
+            }
+        })
+
+
+    } catch (error) {
+       return res.status(400).json({error:error.message})
+    }
+    
+}
+
+
+exports.login = async (req,res) => {
+    try {
+        const {email , password} = req.body;
+
+    const existUser = await Users.findOne({where:{email}})
+
+    if (!existUser) {
+       return res.status(404).json({error: 'Nem található a fiók'})
+    }
+
+
+    if (existUser.password !==password) {
+       return res.status(401).json({error:'Helytelen jelszó'})
+    }
+
+
+    res.json({
+        message:'Sikeres Bejelentkezés',
+
+        user:{
+            id:existUser.id,
+            name:existUser.name,
+            email:existUser.email,
+            role: existUser.role
+        }
+    })
+
+} catch (error) {
+        res.status(500).json({error:error.message})
+    }
+
+
+}
+    
+    
