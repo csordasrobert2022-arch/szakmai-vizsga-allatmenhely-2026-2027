@@ -10,7 +10,7 @@ age:{type:DataTypes.INTEGER,defaultValue: 0},
 gender:{type:DataTypes.ENUM('Him','Nosteny'),allowNull:false},
 description:{type:DataTypes.TEXT,allowNull:true},
 image_url:{type:DataTypes.STRING,allowNull:true},
-status:{type:DataTypes.ENUM('orokbefogadhato','gondozasalatt','orokbefogadva'),defaultValue:'orokbefogadhato',allowNull: false},
+status:{type:DataTypes.ENUM('orokbefogadhato','kezelesallatt','orokbefogadva'),defaultValue:'orokbefogadhato',allowNull: false},
 
 
 
