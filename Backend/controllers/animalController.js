@@ -60,6 +60,18 @@ exports.requestAdoption = async (req,res) => {
     }
 }
 
+exports.getAnimalsAdmin = async (req,res) => {
+    try {
+        const animals = await Animal.findAll({where:{status:'kezelesallatt'}});
+        res.json(animals);
+    } catch (error) {
+        res.status(500).json({error: error.message})
+    }
+}
+
+
+
+
 
 
 exports.adminDecision = async (req,res) => {
