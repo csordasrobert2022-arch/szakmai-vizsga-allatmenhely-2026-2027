@@ -5,11 +5,11 @@ const animalController = require('../controllers/animalController')
 
 
 
-router.get('/animals',animalController.getAnimals)
-router.post('/animals',animalController.addAnimal)
-router.put('/animals/:id',animalController.requestAdoption)
-router.get('admin/animals',animalController.getAnimalsAdmin)
-router.put('admin/animals/:id',controller.deleteAnimal)
+router.get('/',animalController.getAnimals)
+router.post('/',animalController.addAnimal)
+router.put('/:id',animalController.requestAdoption)
+router.get('/admin',animalController.getAnimalsAdmin)
+router.put('/admin/:id',animalController.adminDecision)
 
 
 module.exports = router;

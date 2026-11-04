@@ -16,7 +16,7 @@ exports.getAnimals = async (req,res) => {
 
 exports.addAnimal = async (req,res) => {
     try {
-    const {name , species, breed,age,gender,description, image_url} = req.body();
+    const {name , species, breed,age,gender,description, image_url} = req.body;
     const newAnimal = await Animal.create(
         {
             name,
@@ -91,7 +91,7 @@ exports.adminDecision = async (req,res) => {
         if (decision === 'aproved') {
             newStatus = 'orokbefogadva'
         }
-        if (decision === 'rejected') {
+        else if (decision === 'rejected') {
             newStatus = 'orokbefogadhato'
         }else{
             return res.status(400).json({message:'Érvénytelen döntés'})
