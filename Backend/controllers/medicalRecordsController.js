@@ -44,6 +44,8 @@ exports.updateMedical = async (req,res) => {
            return res.status(404).json({message:"Nem található ez a kezelés"})
         }
 
+        const {treatment_type,description,treatment_date,vet_name} = req.body;
+
 
         await medical.update({
             treatment_type,
