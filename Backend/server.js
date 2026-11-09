@@ -3,7 +3,7 @@ const cors = require('cors')
 const sequelize = require('./config/database')
 const animalRoutes = require('./routes/animalRoutes')
 const usersRoutes = require('./routes/usersRoutes')
-
+const medicalRecordsRoutes = require('./routes/medicalRecordsRoutes');
 
 
 const app = express()
@@ -14,7 +14,9 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/animals', animalRoutes);
-app.use('/api/users' , usersRoutes)
+app.use('/api/users' , usersRoutes);
+app.use('/api/medicalrecords' , medicalRecordsRoutes)
+
 
 
 async function startServer() {
