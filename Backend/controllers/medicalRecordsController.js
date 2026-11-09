@@ -1,0 +1,73 @@
+const medicals = require("../models/medicalrecords");
+
+
+
+exports.getMedicals = async (req,res) => {
+    try {
+        const medical = await medicals.findAll();
+        res.json(medical)
+    } catch (error) {
+        res.status(500).json({error: error.message})
+    }
+
+}
+
+
+
+exports.addMedical = async (req,res) => {
+    try {
+        const {treatment_type,description,treatment_date,vet_name} = req.body;
+        const newAnimal = await medicals.create({
+            treatment_type,
+            description,
+            treatment_date,
+            vet_name
+
+
+        })
+
+        res.status(201).json({message:"A kezelés sikeresen hozááadva.", newAnimal})
+
+    } catch (error) {
+        res.status(400).json({error:error.message})
+    }
+}
+
+
+
+
+
+exports.updateMedical = async (req,res) => {
+    try {
+        const medical = await medicals.findByPk(req.params.id);
+        if (!medical) {
+           return res.status(404).json({message:"Nem található ez a kezelés"})
+        }
+
+
+        await medical.update(req.body);
+        return res.status(200).json({message:'A kezelés sikeresen módosítva'})
+        
+
+    } catch (error) {
+        res.status(400).json({error:error.message})
+    }
+}
+
+
+
+exports.deketeMedical = async (req,res) => {
+ try {
+    const medical = await medicals.findByPk(req.params.id);
+    if (!medical) {
+       return res.status(404).json({message:"Nem található ez a kezelés"})
+    }
+
+    await medical.destroy(req.body);
+    return res.status(200).json({message:"A kezelés sikeresen törölve"})
+
+
+ } catch (error) {
+    res.status(400).json({error:error.message})
+ }   
+}
