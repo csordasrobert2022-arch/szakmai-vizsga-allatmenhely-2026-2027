@@ -45,7 +45,14 @@ exports.updateMedical = async (req,res) => {
         }
 
 
-        await medical.update(req.body);
+        await medical.update({
+            treatment_type,
+            description,
+            treatment_date,
+            vet_name
+
+
+        });
         return res.status(200).json({message:'A kezelés sikeresen módosítva'})
         
 
@@ -56,14 +63,14 @@ exports.updateMedical = async (req,res) => {
 
 
 
-exports.deketeMedical = async (req,res) => {
+exports.deleteMedical = async (req,res) => {
  try {
     const medical = await medicals.findByPk(req.params.id);
     if (!medical) {
        return res.status(404).json({message:"Nem található ez a kezelés"})
     }
 
-    await medical.destroy(req.body);
+    await medical.destroy();
     return res.status(200).json({message:"A kezelés sikeresen törölve"})
 
 
