@@ -1,0 +1,50 @@
+.navbar{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--green-light);
+    color: var(--green-dark);
+}
+
+.navbar ul{
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 1em;
+    list-style-type: none;
+}
+
+.navbar li{
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border-radius: 1em;
+    padding: 1em;
+}
+
+.navbar li:hover{
+    transform: scale(1.05);
+    background-color: rgba(var(--green-dark), 0.4);
+    cursor: pointer;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    transition: 0.3s transform ease;
+    gap: 1em;
+}
+
+.logo p{
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+.logo:hover{
+    transform: scale(1.05);
+    cursor: default;
+}
+
+.logo svg{
+    width: 3em;
+    height: 3em;
+}
