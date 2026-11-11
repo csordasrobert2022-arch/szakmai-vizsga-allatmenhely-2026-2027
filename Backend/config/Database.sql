@@ -1,0 +1,1 @@
+CREATE DATABASE IF NOT EXISTS `menhely2_db`;
