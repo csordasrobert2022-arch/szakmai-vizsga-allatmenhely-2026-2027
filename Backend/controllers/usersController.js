@@ -1,3 +1,4 @@
+const bcrypt = require('bcrypt')
 const Users = require('../models/Users');
 
 
@@ -12,8 +13,11 @@ exports.register = async (req ,res) => {
         }
 
 
+        const hashpassword = await bcrypt.hash(password,10);
+
+
         const newUser = await Users.create({
-            name,email,password,phone,role: role || 'user'
+            name,email,password:hashpassword,phone,role: role || 'user'
         })
 
 
@@ -46,7 +50,10 @@ exports.login = async (req,res) => {
     }
 
 
-    if (existUser.password !==password) {
+    const validpassword = await bcrypt.compare(password, existUser.password)
+
+
+    if (!validpassword) {
        return res.status(401).json({error:'Helytelen jelszó'})
     }
 
