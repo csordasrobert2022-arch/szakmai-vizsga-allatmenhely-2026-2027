@@ -6,6 +6,7 @@
     color: rgb(var(--green-dark));
     flex-wrap: wrap;
     border-bottom: 3px rgb(var(--green-dark)) solid;
+    user-select: none;
 }
 
 .navbar ul{
@@ -18,12 +19,6 @@
     transition: transform 0.2s ease, background-color 0.2s ease;
     padding: 1.5em;
     white-space: nowrap;    
-}
-
-.navbar li:hover{
-    transform: scale(1.05);
-    background-color: rgba(var(--green-dark), 0.6);
-    color: rgb(var(--green-light));
     cursor: pointer;
 }
 
@@ -40,12 +35,72 @@
     font-style: italic;
 }
 
-.logo:hover{
-    transform: scale(1.05);
-    cursor: default;
-}
-
 .logo svg{
     width: 3em;
     height: 3em;
+}
+
+.hamburger-btn{
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: rgb(var(--green-dark));
+    cursor: pointer;
+    padding: 0.2em 0.5em;
+}
+
+.hamburger-btn:active{
+    background-color: rgba(var(--green-dark), 0.3);
+}
+
+@media (hover:hover){
+    .navbar li:hover{
+    transform: scale(1.05);
+    background-color: rgba(var(--green-dark), 0.6);
+    color: rgb(var(--green-light));
+    }
+
+    .logo:hover{
+    transform: scale(1.05);
+    cursor: default;
+    }
+}
+
+@media (max-width: 48em){
+    .navbar {
+        justify-content: space-between;
+        padding: 0.5em 1.5em;
+    }
+
+    .hamburger-btn{
+        display: block;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .navbar ul{
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+    }
+
+    .navbar ul.nyitva{
+        display: flex;
+    }
+
+    .navbar li{
+        width: 100%;
+        text-align: center;
+        padding: 1em;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .navbar li:active{
+        transition: none;
+        transform: scale(1.05);
+        background-color: rgba(var(--green-dark), 0.6);
+        color: rgb(var(--green-light));
+    }
 }
