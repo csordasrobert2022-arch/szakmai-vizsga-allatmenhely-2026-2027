@@ -5,15 +5,14 @@
 }
 
 :root{
-    --green-light: rgb(188, 255, 151);
-    --green-lighter: rgb(238, 255, 219);
+    --green-light: 188, 255, 151;
+    --green-lighter: 238, 255, 219;
     --green-dark: 0, 107, 0;
-
 }
 
 body{
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--green-lighter);
+    background-color: rgb(var(--green-lighter));
 }

@@ -2,27 +2,28 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background-color: var(--green-light);
-    color: var(--green-dark);
+    background-color: rgb(var(--green-light));
+    color: rgb(var(--green-dark));
+    flex-wrap: wrap;
+    border-bottom: 3px rgb(var(--green-dark)) solid;
 }
 
 .navbar ul{
     display: flex;
     align-items: center;
-    gap: 1em;
-    padding: 1em;
     list-style-type: none;
 }
 
 .navbar li{
     transition: transform 0.2s ease, background-color 0.2s ease;
-    border-radius: 1em;
-    padding: 1em;
+    padding: 1.5em;
+    white-space: nowrap;    
 }
 
 .navbar li:hover{
     transform: scale(1.05);
-    background-color: rgba(var(--green-dark), 0.4);
+    background-color: rgba(var(--green-dark), 0.6);
+    color: rgb(var(--green-light));
     cursor: pointer;
 }
 
