@@ -5,8 +5,9 @@
     background-color: rgb(var(--green-light));
     color: rgb(var(--green-dark));
     flex-wrap: wrap;
-    border-bottom: 3px rgb(var(--green-dark)) solid;
+    border-bottom: 2px rgb(var(--green-dark)) solid;
     user-select: none;
+    box-shadow: 0 0.1em 0.4em rgba(123, 123, 123, 0.6);
 }
 
 .navbar ul{
@@ -19,7 +20,13 @@
     transition: transform 0.2s ease, background-color 0.2s ease;
     padding: 1.5em;
     white-space: nowrap;    
-    cursor: pointer;
+}
+
+.navbar li.aktiv {
+    background-color: rgba(var(--green-dark), 0.75);
+    color: rgb(var(--green-light));
+    font-weight: bold;
+    text-decoration: underline;
 }
 
 .logo{
@@ -55,10 +62,11 @@
 }
 
 @media (hover:hover){
-    .navbar li:hover{
-    transform: scale(1.05);
-    background-color: rgba(var(--green-dark), 0.6);
-    color: rgb(var(--green-light));
+    .navbar li:not(.aktiv):hover{
+        transform: scale(1.05);
+        background-color: rgb(var(--green-dark));
+        color: rgb(var(--green-light));
+        cursor: pointer;
     }
 
     .logo:hover{
