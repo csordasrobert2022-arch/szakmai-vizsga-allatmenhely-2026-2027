@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root{
     --green-light: 238, 255, 230;
     --green-lighter: 238, 255, 219;
