@@ -9,10 +9,10 @@ html {
 }
 
 :root{
-    --green-light: 238, 255, 230;
+    --green-light: 238, 255, 235;
     --green-lighter: 238, 255, 219;
-    --green-dark: 0, 94, 27;
-    --green-soft:  55, 191, 55;
+    --green-dark: 25, 69, 14;
+    --green-soft: 55, 191, 55;
 }
 
 body{

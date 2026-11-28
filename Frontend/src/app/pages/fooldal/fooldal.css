@@ -1,0 +1,76 @@
+.top-content{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 3em;
+    background-image: url(/fooldal/main.jpg);
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    padding: 3em;
+    margin: 0 auto;
+    
+}
+
+.text-box{
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 0.2em;
+    width: 23em;
+    padding: 2em;
+    height: 25em;
+}
+
+.text-box h1{
+    margin: 1em;
+}
+.text-box p{
+    margin: 0 1em;
+    line-height: 1.2;
+    font-size: 1.5em;
+}
+
+.images-box {
+    display: flex;
+    align-items: center; 
+    gap: 1.5em; 
+}
+
+.images-box img {
+    width: 16em;
+    height: 30em; 
+    object-fit: cover; 
+    border-radius: 0.5em; 
+    border: 4px solid white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); 
+}
+
+.img-first {
+    margin-top: 0;
+}
+
+.img-second {
+    margin-top: 3em;    
+}
+
+h2{
+    padding: 2em
+}
+
+@media (max-width: 65em) {
+    .top-content {
+        flex-direction: column;
+        padding: 2em 1em;
+    }
+    .text-box {
+        width: 100%;
+        max-width: 26em;
+        min-height: auto;
+    }
+    .images-box {
+        justify-content: center;
+    }
+    .images-box img {
+        width: 42vw;
+        height: 20em;
+    }
+}

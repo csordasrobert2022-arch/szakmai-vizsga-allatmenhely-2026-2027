@@ -1,3 +1,9 @@
+:host {
+    display: block;
+    position: relative;
+    z-index: 10;
+}
+
 .navbar{
     display: flex;
     justify-content: space-around;
@@ -5,9 +11,8 @@
     background-color: rgb(var(--green-light));
     color: rgb(var(--green-dark));
     flex-wrap: wrap;
-    border-bottom: 2px rgb(var(--green-dark)) solid;
     user-select: none;
-    box-shadow: 0 0.1em 0.4em rgba(123, 123, 123, 0.6);
+    box-shadow: 0 0.3em 0.4em rgba(47, 45, 45, 0.4);
 }
 
 .navbar ul{
@@ -108,7 +113,7 @@
     .navbar li:active{
         transition: none;
         transform: scale(1.05);
-        background-color: rgba(var(--green-dark), 0.6);
+        background-color: rgba(var(--green-dark), 0.8);
         color: rgb(var(--green-light));
     }
 }
