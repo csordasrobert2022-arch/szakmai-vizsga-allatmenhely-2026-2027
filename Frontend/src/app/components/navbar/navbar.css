@@ -8,11 +8,12 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background-color: rgb(var(--green-light));
-    color: rgb(var(--green-dark));
+    background-color: rgb(var(--brown-dark));
+    color: white;
     flex-wrap: wrap;
     user-select: none;
-    box-shadow: 0 0.3em 0.4em rgba(47, 45, 45, 0.4);
+    box-shadow: 0 0.3em 0.8em rgba(0, 0, 0, 0.7);
+    overflow: hidden;
 }
 
 .navbar ul{
@@ -23,13 +24,13 @@
 
 .navbar li{
     transition: transform 0.2s ease, background-color 0.2s ease;
-    padding: 1.5em;
+    padding: 1.2em;
     white-space: nowrap;    
 }
 
 .navbar li.aktiv {
-    background-color: rgba(var(--green-dark), 0.75);
-    color: rgb(var(--green-light));
+    background-color: rgba(var(--nice-brown), 1);
+    color: rgb(var(--brown-lighter));
     font-weight: bold;
     text-decoration: underline;
 }
@@ -48,8 +49,8 @@
 }
 
 .logo img{
-    width: 3em;
-    height: 3em;
+    width: 3.5em;
+    height: 3.5em;
 }
 
 .hamburger-btn{
@@ -57,25 +58,23 @@
     background: none;
     border: none;
     font-size: 2em;
-    color: rgb(var(--green-dark));
+    color: rgb(var(--brown-light));
     cursor: pointer;
     padding: 0.2em 0.5em;
 }
 
 .hamburger-btn:active{
-    background-color: rgba(var(--green-dark), 0.3);
+    background-color: rgba(var(--brown-light), 0.3);
 }
 
 @media (hover:hover){
     .navbar li:not(.aktiv):hover{
-        transform: scale(1.05);
-        background-color: rgb(var(--green-dark));
-        color: rgb(var(--green-light));
+        background-color: rgba(var(--grayish), 0.4);
         cursor: pointer;
     }
 
     .logo:hover{
-    transform: scale(1.05);
+    transform: translateX(0.5em);
     cursor: default;
     }
 }
@@ -113,7 +112,7 @@
     .navbar li:active{
         transition: none;
         transform: scale(1.05);
-        background-color: rgba(var(--green-dark), 0.8);
-        color: rgb(var(--green-light));
+        background-color: rgba(var(--brown-light), 0.4);
+        color: rgb(var(--brown-lighter));
     }
 }

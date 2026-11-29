@@ -8,11 +8,18 @@ html {
   scroll-behavior: smooth;
 }
 
+img{
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 :root{
-    --green-light: 238, 255, 235;
-    --green-lighter: 238, 255, 219;
-    --green-dark: 25, 69, 14;
-    --green-soft: 55, 191, 55;
+    --brown-light: 207, 171, 134;
+    --brown-lighter: 240, 204, 168;
+    --brown-dark: 33, 25, 25;
+    --brown-soft: 255, 190, 125;
+    --nice-brown: 110, 66, 54;
+    --grayish: 105, 90, 87;
 }
 
 body{
