@@ -58,8 +58,16 @@ exports.login = async (req,res) => {
     }
 
 
+
+    const token = jwt.sign(
+            { id: existUser.id, role: existUser.role },
+            process.env.JWT_SECRET,
+            { expiresIn: '1d' }
+        );
+
     res.json({
         message:'Sikeres Bejelentkezés',
+        token,
 
         user:{
             id:existUser.id,
