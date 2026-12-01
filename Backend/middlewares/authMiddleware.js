@@ -17,3 +17,12 @@ exports.protect = (req, res, next) => {
         return res.status(403).json({ error: 'Érvénytelen vagy lejárt token!' });
     }
 };
+
+
+exports.adminOnly = (req, res, next) => {
+    if (req.account && req.account.role === 'admin') {
+        next();
+    } else {
+        return res.status(403).json({ error: 'Nincs jogosultságod ehhez a művelethez! (Csak adminoknak)' });
+    }
+};
