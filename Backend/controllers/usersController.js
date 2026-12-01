@@ -1,6 +1,6 @@
 const bcrypt = require('bcrypt')
 const Users = require('../models/Users');
-
+const jwt = require('jsonwebtoken');
 
 exports.register = async (req ,res) => {
     try {
