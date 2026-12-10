@@ -1,6 +1,6 @@
 footer{
-    background-color: rgb(var(--brown-light));
-    color: rgb(var(--brown-dark));
+    background-color: rgb(var(--brown-dark));
+    color: rgb(var(--brown-light));
 }
 
 .footer-container{
@@ -19,6 +19,8 @@ footer{
     padding: 2em;   
     flex: 1;
     min-width: 16em;    
+    background-color: rgba(var(--nice-brown), 0.3);
+    border-radius: 1em;
 }
 
 .footer-section *:not(hr) {
@@ -27,23 +29,32 @@ footer{
 
 .footer-section button{
     display: inline-block;
-    background-color: rgb(var(--brown-dark));
+    background-color: rgb(var(--nice-brown));
     color: rgb(var(--brown-light));
     font-size: 1em;
     font-weight: bold;
     padding: 0.8em 2em;
     border: none;
     border-radius: 0.4em;
-    transition: ease all 0.25s;
-}
-
-.footer-section button:hover{
-    background-color: rgb(var(--brown-soft));
-    color: rgb(var(--brown-dark));
-    transform: translateY(-0.1em);
+    transition: ease transform 0.25s;
     cursor: pointer;
 }
 
+.icons img{
+    display: inline-block;
+    width: 3em;
+    height: 3em;
+    will-change: transform;
+    filter: 
+    drop-shadow(0.2em 0 0 black)
+    drop-shadow(0 0.15em 0 black)
+    drop-shadow(-0.2em 0 0 black)
+    drop-shadow(0 -0.15em 0 black);
+    transition: all ease 0.2s;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    cursor: pointer;
+}
 
 .footer-section input{
     display: inline-block;
@@ -67,7 +78,18 @@ footer{
 
 hr{
     border: none;
-    border-bottom: 3px solid rgb(var(--brown-dark));
+    border-bottom: 2px solid rgb(var(--brown-lighter));
+}
+
+@media (hover:hover){
+    .footer-section button:hover{
+    background-color: rgb(var(--brown-soft));
+    color: rgb(var(--brown-dark));
+    transform: translateY(-0.1em);
+    }
+    .icons img:hover{
+        transform: scale(1.04);
+    }
 }
 
 @media (max-width: 48em) {

@@ -65,7 +65,7 @@
 }
 
 h2{
-    padding: 2em;
+    padding: 1em;
 }
 
 .next{
@@ -99,6 +99,50 @@ h2{
     drop-shadow(0 0.05em 0 rgb(var(--brown-lighter))) 
     drop-shadow(0 -0.05em 0 rgb(var(--brown-lighter)))
     drop-shadow(0 0 0.8em black);
+}
+
+.hirek{
+    background-color: rgb(var(--nice-brown));
+    color: rgb(var(--brown-lighter));
+    font-variant-caps: all-petite-caps;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+.dolgozok{
+    background-color: rgb(var(--brown-lighter));
+    color: rgb(var(--brown-dark));
+    font-variant-caps: all-petite-caps;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+.dolgozok-cards{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 1em;
+    padding: 1em;
+}
+
+.dolgozok-cards .card{
+    text-align: center;
+    background-color: rgb(var(--brown-dark));
+    color: rgb(var(--brown-lighter));
+    padding: 1em;
+    border-radius: 0.2em;
+    max-width: 20em;
+}
+
+.role{
+    color: orange
+}
+
+.card-text{
+    font-size: 0.8em;
+    font-variant-caps: normal;
+    padding: 1em;
 }
 
 @media(hover:hover){
