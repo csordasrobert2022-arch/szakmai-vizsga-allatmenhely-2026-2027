@@ -20,3 +20,33 @@ Animal.belongsTo(User,{
     },
     as:'owner',
 })
+
+
+
+
+Animal.hasMany(Medicalrecords,{
+    foreignKey:{
+        name:'animalId',
+        allowNull:false,
+    },
+    as:'medicalrecords',
+    onDelete:'CASCADE'
+})
+
+
+
+Medicalrecords.belongsTo(Animal,{
+    foreignKey:{
+        name:'animalId',
+        allowNull:false,
+    },
+    as:'animal'
+})
+
+
+module.exports = {
+  sequelize,
+  User,
+  Animal,
+  Medicalrecords,
+};
