@@ -1,6 +1,6 @@
 const express = require('express')
 const cors = require('cors')
-const sequelize = require('./config/database')
+const { sequelize } = require('./models');
 const animalRoutes = require('./routes/animalRoutes')
 const usersRoutes = require('./routes/usersRoutes')
 const medicalRecordsRoutes = require('./routes/medicalRecordsRoutes');
@@ -21,6 +21,7 @@ app.use('/api/medicalrecords' , medicalRecordsRoutes)
 
 async function startServer() {
     try {
+        await sequelize.authenticate();
         await sequelize.sync({alter: true});
         console.log("adatbazis szinkronizalva")
         app.listen(PORT, () => console.log(`A backend fut a ${PORT}-es porton.`));
