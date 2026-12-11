@@ -7,4 +7,24 @@ import { RouterLink } from '@angular/router';
   styleUrl: './fooldal.css',
   templateUrl: './fooldal.html',
 })
-export class Fooldal {}
+export class Fooldal {
+  animals = [
+    { img: '/placeholder.jpg', name: 'Bodri' },
+    { img: '/fooldal/eszter.jpg', name: 'Cirmi' },
+    { img: '/fooldal/dog.jpg', name: 'Rex' }
+  ];
+
+  currentIndex: number = 0;
+
+  plusSlides(n: number): void {
+    this.currentIndex += n;
+
+    if (this.currentIndex >= this.animals.length) {
+      this.currentIndex = 0;
+    }
+    
+    if (this.currentIndex < 0) {
+      this.currentIndex = this.animals.length - 1;
+    }
+  }
+}

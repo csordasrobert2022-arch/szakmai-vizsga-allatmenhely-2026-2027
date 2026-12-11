@@ -5,7 +5,7 @@
             <p>Kiskedvencek tucatjai várják, hogy végre szerető és biztonságos otthonra leljenek. Add meg nekik ezt a lehetőséget! Nálunk mindenkire vár egy édes kisállat.</p>
             <div class="next-paws">
                 <img src="fooldal/paw.svg" alt="mancs icon">
-                <button class="next" routerLink="/allatok">Megnézem a kisállatokat</button>
+                <button class="animal-btn" routerLink="/allatok">Megnézem a kisállatokat</button>
                 <img src="fooldal/paw.svg" alt="mancs icon">
             </div>
         </div>
@@ -14,12 +14,28 @@
             <img src="fooldal/dog.jpg" alt="Második kép" class="img-second">
         </div>
     </div>
-    <div class="hirek">
+    <div class="animals">
+        <h2>Legrégebben nálunk</h2>
+        <p>Adj nekik otthont!</p>
+        <div class="animals-slide">
+            <div class="slide">
+                <img [src]="animals[currentIndex].img" [alt]="animals[currentIndex].name">
+            </div>
+            <div class="controls">
+                <button type="button" class="prev" (click)="plusSlides(-1)">❮</button>
+                <button type="button" class="next" (click)="plusSlides(1)">❯</button>
+            </div>
+            <div class="animal-name">
+                <p>{{ animals[currentIndex].name }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="news">
         <h2>Legfrissebb híreink</h2>
     </div>
-    <div class="dolgozok">
+    <div class="workers">
         <h2>Dolgozóink</h2>
-        <div class="dolgozok-cards">
+        <div class="workers-cards">
             <div class="card">
                 <h3>Kovács Sándor</h3>
                 <p class="role">Állatgondozó</p>
@@ -28,7 +44,8 @@
                 </div>
 
                 <p class="card-text">Nagyon szeretem az állatokat, van otthon egy narancs macskám Mandarin aki már régóta életem részét képezi. 
-                    Amikor először kaptam meg őt akkor döntöttem el, hogy allatokka fogok foglalkozni. </p>
+                    Amikor először kaptam meg őt akkor döntöttem el, hogy állatokkal fogok foglalkozni. Miután elvégeztem az egyetemet, a Zemplén Állatmenhely
+                    meghívott engem, hogy legyek dolgozójuk, mivel már ezelőtt is voltam ott gyakorlaton. Örömmel fogadtam a meghívást, azóta is itt dolgozok. </p>
             </div>
             <div class="card">
                 <h3>Dalos Béla</h3>
@@ -48,7 +65,7 @@
                     <img src="/fooldal/eszter.jpg" alt="Szklabonya Eszter képe">
                 </div>
                 <p class="card-text">
-                    2015-ben beszéltem elősször az Zemplén menhelyi dolgozókkal, feladatuk reménnyel töltött el, a kisállatok felé irányuló szeretetem pedig
+                    2015-ben beszéltem először a Zemplén menhelyi dolgozókkal, feladatuk reménnyel töltött el, a kisállatok felé irányuló szeretetem pedig
                     minden nap visszavonzott a menhelyhez. Örülök, hogy segíthetek ezeknek az állatoknak új otthonra lelni. Szombatokon kisegítek a kisállatok etetésében.
                     Vasárnap pedig segítek az adományok begyüjtésében.
                 </p>

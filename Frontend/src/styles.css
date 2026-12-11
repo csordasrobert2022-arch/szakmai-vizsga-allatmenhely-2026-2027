@@ -21,6 +21,7 @@ img{
     --primary-soft: 255, 190, 125;
     --primary-nice: 110, 66, 54;
     --primary-grayish: 105, 90, 87;
+    --border-color: 87, 38, 5;
 }
 
 body{
