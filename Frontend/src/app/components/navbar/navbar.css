@@ -8,7 +8,7 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background-color: rgb(var(--brown-dark));
+    background-color: rgb(var(--primary-dark));
     color: white;
     flex-wrap: wrap;
     user-select: none;
@@ -29,8 +29,8 @@
 }
 
 .navbar li.aktiv {
-    background-color: rgba(var(--nice-brown), 1);
-    color: rgb(var(--brown-lighter));
+    background-color: rgba(var(--primary-nice), 1);
+    color: rgb(var(--primary-lighter));
     font-weight: bold;
     text-decoration: underline;
 }
@@ -58,18 +58,18 @@
     background: none;
     border: none;
     font-size: 2em;
-    color: rgb(var(--brown-light));
+    color: rgb(var(--primary-light));
     cursor: pointer;
     padding: 0.2em 0.5em;
 }
 
 .hamburger-btn:active{
-    background-color: rgba(var(--brown-light), 0.3);
+    background-color: rgba(var(--primary-light), 0.3);
 }
 
 @media (hover:hover){
     .navbar li:not(.aktiv):hover{
-        background-color: rgba(var(--grayish), 0.4);
+        background-color: rgba(var(--primary-grayish), 0.4);
         cursor: pointer;
     }
 
@@ -112,7 +112,7 @@
     .navbar li:active{
         transition: none;
         transform: scale(1.05);
-        background-color: rgba(var(--brown-light), 0.4);
-        color: rgb(var(--brown-lighter));
+        background-color: rgba(var(--primary-light), 0.4);
+        color: rgb(var(--primary-lighter));
     }
 }

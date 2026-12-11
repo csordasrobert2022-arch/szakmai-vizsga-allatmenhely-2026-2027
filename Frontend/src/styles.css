@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    overflow-wrap: break-word;
 }
 
 html {
@@ -14,12 +15,12 @@ img{
 }
 
 :root{
-    --brown-light: 207, 171, 134;
-    --brown-lighter: 240, 204, 168;
-    --brown-dark: 33, 25, 25;
-    --brown-soft: 255, 190, 125;
-    --nice-brown: 110, 66, 54;
-    --grayish: 105, 90, 87;
+    --primary-light: 207, 171, 134;
+    --primary-lighter: 240, 204, 168;
+    --primary-dark: 33, 25, 25;
+    --primary-soft: 255, 190, 125;
+    --primary-nice: 110, 66, 54;
+    --primary-grayish: 105, 90, 87;
 }
 
 body{

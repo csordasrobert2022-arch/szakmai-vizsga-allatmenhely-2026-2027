@@ -1,6 +1,6 @@
 footer{
-    background-color: rgb(var(--brown-dark));
-    color: rgb(var(--brown-light));
+    background-color: rgb(var(--primary-dark));
+    color: rgb(var(--primary-light));
 }
 
 .footer-container{
@@ -19,7 +19,7 @@ footer{
     padding: 2em;   
     flex: 1;
     min-width: 16em;    
-    background-color: rgba(var(--nice-brown), 0.3);
+    background-color: rgba(var(--primary-nice), 0.3);
     border-radius: 1em;
 }
 
@@ -29,8 +29,8 @@ footer{
 
 .footer-section button{
     display: inline-block;
-    background-color: rgb(var(--nice-brown));
-    color: rgb(var(--brown-light));
+    background-color: rgb(var(--primary-nice));
+    color: rgb(var(--primary-light));
     font-size: 1em;
     font-weight: bold;
     padding: 0.8em 2em;
@@ -61,7 +61,7 @@ footer{
     margin: 2em 0;
     padding: 1em;
     border-radius: 1em;
-    border: 1px solid rgb(var(--brown-dark));
+    border: 1px solid rgb(var(--primary-dark));
 }
 
 .footer-section:nth-child(2){
@@ -78,13 +78,13 @@ footer{
 
 hr{
     border: none;
-    border-bottom: 2px solid rgb(var(--brown-lighter));
+    border-bottom: 2px solid rgb(var(--primary-lighter));
 }
 
 @media (hover:hover){
     .footer-section button:hover{
-    background-color: rgb(var(--brown-soft));
-    color: rgb(var(--brown-dark));
+    background-color: rgb(var(--primary-soft));
+    color: rgb(var(--primary-dark));
     transform: translateY(-0.1em);
     }
     .icons img:hover{
